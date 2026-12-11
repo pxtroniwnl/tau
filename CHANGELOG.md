@@ -9,6 +9,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 - Frontend lint broken on `main` by TypeScript 7 (unsupported by typescript-eslint): pinned TypeScript to ~6.0 and told Dependabot to skip TS ≥ 6.1.
 
 ### Added
+- Frontend design rules (`docs/design.md`) and ADR-0003: mobile-first responsive layout, touch/mouse/keyboard input, performance tiers, GSAP for UI motion only; new golden rule #7 in `AGENTS.md`.
 - Constant proper acceleration trip (`tau.physics.travel`, T-03, T-04): trip totals, state at any proper time with the midpoint flip, and round trips; validated against the Gibbs & Baez relativistic rocket tables.
 - Schwarzschild scales (`tau.physics.schwarzschild`): horizon, photon sphere, ISCO and critical impact parameter, vectorized and validated; documented in `docs/physics.md`.
 - Physics constants module (`tau.physics.constants`): SI, CODATA 2022 and IAU values with sources, cross-checked against scipy; constants table in `docs/physics.md`.

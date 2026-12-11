@@ -7,6 +7,7 @@ Tau (τ) is a 3D website where a user travels to a real, measured black hole and
 - [docs/architecture.md](docs/architecture.md): monorepo layout and layers
 - [docs/features.md](docs/features.md): v1 functional contract (what the user can do)
 - [docs/physics.md](docs/physics.md): equations and assumptions
+- [docs/design.md](docs/design.md): responsive, input, performance and motion rules for the frontend
 - [docs/traceability.md](docs/traceability.md): on-screen element → equation → code → reference
 - [docs/adr/](docs/adr/): architecture decisions
 - [docs/team-workflow.md](docs/team-workflow.md): how work is split, tracked and reviewed
@@ -18,6 +19,7 @@ Tau (τ) is a 3D website where a user travels to a real, measured black hole and
 4. **Data:** no numbers from memory. Every value carries a DOI/arXiv reference, and unknown values are `null`. Never modify `data/raw/`.
 5. **Reproducibility:** fixed random seeds. Generated artifacts are committed and must be regenerated whenever their inputs change.
 6. **UI palette is chrome only.** It must never tint the 3D scene (see `frontend/src/ui/styles/tokens.css`).
+7. **Mobile and desktop are both first-class.** Every screen works with touch, mouse and keyboard, from phone portrait to desktop. UI motion uses GSAP for chrome only and never drives physics (ADR-0003, [docs/design.md](docs/design.md)).
 
 ## Documentation duty: every change is recorded
 | You changed… | You must also update… |
@@ -28,6 +30,7 @@ Tau (τ) is a 3D website where a user travels to a real, measured black hole and
 | Catalog or star data | `docs/data-sources.md` and the reference inside the data file |
 | **Architecture**: a new layer, module boundary, dependency direction, new service, major dependency, data flow or deploy model | A **new ADR** `docs/adr/NNNN-short-title.md` (Status, Date, Context, Decision, Consequences), plus `docs/architecture.md`. If it replaces an older ADR, set the old one to `Status: superseded by ADR-NNNN`. Never edit an accepted ADR's decision; write a new one. |
 | A user-facing feature, input or v1 scope | `docs/features.md` |
+| UI layout, input, performance tiers or motion rules | `docs/design.md` |
 | Setup, commands or conventions | `README.md` and/or this file |
 
 ## Conventions
