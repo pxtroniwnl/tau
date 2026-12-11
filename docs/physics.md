@@ -34,6 +34,20 @@ Defined in `backend/src/tau/physics/constants.py`. Prefer `GM_SUN_M3_S2` over `G
 - Masses, distances and spins are uncertain, and many spins are unmeasured.
 - The animation speeds up time (the factor is shown on screen) and applies tone mapping as a camera exposure.
 
+## Schwarzschild scales
+Module `schwarzschild` (Hartle 2003, ch. 9; MTW 1973, ch. 25). Radii are Schwarzschild areal radii r (circumference/2π) of a static, non-rotating black hole of mass M.
+
+| Radius | Equation | In rs |
+|---|---|---|
+| Horizon | rs = 2GM/c² | 1 |
+| Photon sphere (unstable circular light orbit) | r_ph = 3GM/c² | 1.5 |
+| ISCO (innermost stable circular orbit) | r_isco = 6GM/c² | 3 |
+| Critical impact parameter (shadow edge) | b_c = 3√3 GM/c² | 3√3/2 ≈ 2.598 |
+
+**Why r/rs does not depend on mass.** In geometric units the Schwarzschild metric depends on r only through rs/r, and M is the only scale in the solution. Any dimensionless quantity (time-dilation factors, the ratios above) is therefore the same for every black hole when written in rs. Dimensional quantities scale with M: lengths (km) ∝ M, orbital periods ∝ M, and tidal acceleration at fixed r/rs ∝ 1/M² (Δa ∝ GM·L/r³ with r ∝ M). That is why a supermassive black hole can be crossed without being torn apart while a stellar-mass one cannot.
+
+Assumptions: no rotation (Kerr is out of scope for v1), no charge, vacuum outside the horizon. Masses must be > 0 (and finite); otherwise the functions raise `ValueError`.
+
 ## 1. Travel at constant proper acceleration (T-03, T-04)
 _Pending (Phase 1)._
 
