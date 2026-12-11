@@ -9,6 +9,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 - Frontend lint broken on `main` by TypeScript 7 (unsupported by typescript-eslint): pinned TypeScript to ~6.0 and told Dependabot to skip TS ≥ 6.1.
 
 ### Added
+- Physics constants module (`tau.physics.constants`): SI, CODATA 2022 and IAU values with sources, cross-checked against scipy; constants table in `docs/physics.md`.
 - Monorepo scaffold: `backend/` (uv, FastAPI `GET /health`, ruff, mypy, pytest, import-linter layer contracts) and `frontend/` (Next.js, React Three Fiber persistent canvas, design tokens from the logo, layer lint rules, WCAG AA contrast test).
 - Traceability registry (`docs/traceability.md`, T-01…T-22 planned) and `check_trace` CI check.
 - Architecture docs and ADR-0001 (layers) and ADR-0002 (Python as source of truth, precomputation).
