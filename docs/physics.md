@@ -49,7 +49,26 @@ Module `schwarzschild` (Hartle 2003, ch. 9; MTW 1973, ch. 25). Radii are Schwarz
 Assumptions: no rotation (Kerr is out of scope for v1), no charge, vacuum outside the horizon. Masses must be > 0 (and finite); otherwise the functions raise `ValueError`.
 
 ## 1. Travel at constant proper acceleration (T-03, T-04)
-_Pending (Phase 1)._
+Module `travel`. Reference: Misner, Thorne & Wheeler (1973), §6.2 "Hyperbolic motion". (Rindler 2006 also covers it; section number still to be confirmed from the book.)
+
+**Frame and assumptions.** Everything is in the Earth frame: the inertial frame where Earth and the destination are at rest. Galactic motion and the destination's gravity are neglected during the trip (gravity belongs to §3). The ship is hypothetical: it keeps a constant proper acceleration a with no fuel limit. It accelerates for the first half of the distance, flips, and decelerates for the second half, arriving at rest.
+
+**Equations.** For hyperbolic motion from rest, after proper time τ (rapidity w = aτ/c):
+
+- β = tanh w, γ = cosh w
+- t = (c/a)·sinh w
+- x = (c²/a)·(cosh w − 1)
+
+Totals for a one-way trip of distance d, with ε = a·d/(2c²):
+
+- τ = (2c/a)·acosh(1 + ε)
+- t = (2c/a)·sinh(aτ/(2c)) = (2c/a)·√(ε(2 + ε))
+
+The second half mirrors the first with τ_r = τ_total − τ: x = d − x(τ_r), t = t_total − t(τ_r), β = tanh(aτ_r/c). After arrival the ship is at rest, so t advances at the same rate as τ.
+
+**Numerics.** For d below a few hundred km, 1 + ε rounds to 1 in float64 and a naive acosh returns 0. The code uses acosh(1 + ε) = log1p(ε + √(ε(2 + ε))) and cosh w − 1 = 2·sinh²(w/2). A test demonstrates the failure of the naive form.
+
+**Validation.** The tests reproduce the worked tables of Gibbs & Baez, "The Relativistic Rocket" (Usenet Physics FAQ), within their printed rounding. That page computes with g ≈ 1.03 ly/yr²; the app's "1 g" is the exact standard gravity 9.806 65 m/s². A peer-reviewed worked example (candidate: Lagoute & Davoust 1995, Am. J. Phys. 63, 221) is still to be added.
 
 ## 2. The sky seen from the ship (T-05 – T-07)
 _Pending (Phase 1)._ Design note: I_ν/ν³ is invariant, so specific intensity scales ×D³ and bolometric intensity ×D⁴. For a **point star** the solid angle compresses as dΩ' = dΩ/D², so the observed bolometric flux scales ×D². To be derived and tested in Phase 1.
