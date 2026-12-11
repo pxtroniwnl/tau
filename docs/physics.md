@@ -8,6 +8,26 @@ Base document for the paper. Each section links to its row in [traceability.md](
 - Names carry their unit: `r_m`, `mass_kg`, `tau_s`.
 - v1 uses the **Schwarzschild** metric (no rotation). Kerr is out of scope.
 
+### Constants
+Defined in `backend/src/tau/physics/constants.py`. Prefer `GM_SUN_M3_S2` over `G·M☉`: GM☉ is exact by convention, G has relative uncertainty 2.2 × 10⁻⁵.
+
+| Name | Value | Unit | Source |
+|---|---|---|---|
+| `C_M_S` | 299 792 458 (exact) | m s⁻¹ | SI Brochure 9th ed. (BIPM 2019) |
+| `H_J_S` | 6.626 070 15 × 10⁻³⁴ (exact) | J s | SI 2019 |
+| `K_B_J_K` | 1.380 649 × 10⁻²³ (exact) | J K⁻¹ | SI 2019 |
+| `G_M3_KG_S2` | 6.674 30(15) × 10⁻¹¹ | m³ kg⁻¹ s⁻² | CODATA 2022 (arXiv:2409.03787) |
+| `SIGMA_SB_W_M2_K4` | 2π⁵k⁴/(15h³c²) = 5.670 374 419… × 10⁻⁸ (exact) | W m⁻² K⁻⁴ | CODATA 2022 |
+| `M_PROTON_KG` | 1.672 621 925 95(52) × 10⁻²⁷ | kg | CODATA 2022 |
+| `SIGMA_THOMSON_M2` | 6.652 458 7051(62) × 10⁻²⁹ | m² | CODATA 2022 |
+| `STANDARD_GRAVITY_M_S2` | 9.806 65 (exact), used as "1 g" | m s⁻² | 3rd CGPM (1901) |
+| `GM_SUN_M3_S2` | 1.327 124 4 × 10²⁰ (exact, nominal) | m³ s⁻² | IAU 2015 Res. B3 (Prša et al. 2016, doi:10.3847/0004-6256/152/2/41) |
+| `M_SUN_KG` | GM☉/G ≈ 1.988 4 × 10³⁰ | kg | derived, as IAU 2015 B3 recommends |
+| `AU_M` | 149 597 870 700 (exact) | m | IAU 2012 Res. B2 |
+| `JULIAN_YEAR_S` | 365.25 × 86 400 | s | IAU |
+| `LIGHT_YEAR_M` | c × Julian year | m | IAU |
+| `PARSEC_M` | au × 648 000/π (exact) | m | IAU 2015 Res. B2 (Mamajek et al. 2015, arXiv:1510.06262) |
+
 ## Assumptions stated in the app
 - The ship is hypothetical: times are exact for the chosen acceleration profile, but no known technology has the fuel for it.
 - The disk is a physical model (Novikov–Thorne), not a photo.
