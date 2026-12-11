@@ -17,7 +17,7 @@ Dependencies only point inward, and CI enforces it:
 - Backend: `import-linter` (contracts in `backend/pyproject.toml`).
 - Frontend: ESLint `no-restricted-imports` (in `frontend/eslint.config.mjs`).
 
-Decisions: [ADR-0001](adr/0001-layered-architecture.md) and [ADR-0002](adr/0002-python-source-of-truth-precompute.md). Any architecture change needs a new ADR and an update to this file (see [AGENTS.md](../AGENTS.md)).
+Decisions: [ADR-0001](adr/0001-layered-architecture.md), [ADR-0002](adr/0002-python-source-of-truth-precompute.md) and [ADR-0003](adr/0003-responsive-frontend-and-gsap.md) (mobile-first; GSAP only for UI motion in `ui`/`app`, never in `physics`/`sim`). Any architecture change needs a new ADR and an update to this file (see [AGENTS.md](../AGENTS.md)).
 
 ## Generated artifacts
 Everything `backend` produces (`openapi.json`, `golden.json`, the data in `frontend/public/data/` and `paper/`) **is committed**. CI regenerates it and requires `git diff --exit-code`. As a result:

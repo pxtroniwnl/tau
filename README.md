@@ -12,7 +12,7 @@ A project of an astronomy and data science research group, and the reproducible 
 | `backend/` | Python (uv): physics engine (source of truth), catalog, data pipeline and FastAPI API |
 | `frontend/` | Next.js + React Three Fiber: the 3D experience |
 | `data/` | `black_holes.json` (with sources), golden values; `raw/` is not committed |
-| `docs/` | [features.md](docs/features.md), [physics.md](docs/physics.md), [traceability.md](docs/traceability.md), [architecture.md](docs/architecture.md), ADRs |
+| `docs/` | [features.md](docs/features.md), [design.md](docs/design.md), [physics.md](docs/physics.md), [traceability.md](docs/traceability.md), [architecture.md](docs/architecture.md), ADRs |
 | `paper/` | Generated figures and tables |
 
 ## Development
