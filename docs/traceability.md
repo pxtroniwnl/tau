@@ -15,8 +15,8 @@ Module convention: `X` is `backend/src/tau/physics/X.py`, the source of truth. I
 |---|---|---|---|---|---|
 | T-01 | Mass ± error, distance, source | catalog | `data/black_holes.json` · `catalog` | primary source per object | planned |
 | T-02 | 3D position on the map | (RA, Dec, d) → ICRS Cartesian | `coords · equatorial_to_cartesian` | IAU/ICRS | planned |
-| T-03 | Traveler and Earth clocks (trip) | τ = (2c/a)·acosh(1 + a·d/2c²); t = (2c/a)·sinh(a·τ/2c) | `travel` (+TS) | Rindler 2006, hyperbolic motion | planned |
-| T-04 | Speed, γ, remaining distance, flip | β(τ) = tanh(a·τ/c) per half | `travel · state_at_proper_time` (+TS) | Rindler 2006 | planned |
+| T-03 | Traveler and Earth clocks (trip) | τ = (2c/a)·acosh(1 + a·d/2c²); t = (2c/a)·sinh(a·τ/2c) | `travel` (+TS) | Rindler 2006, hyperbolic motion | implemented |
+| T-04 | Speed, γ, remaining distance, flip | β(τ) = tanh(a·τ/c) per half | `travel · state_at_proper_time` (+TS) | Rindler 2006 | implemented |
 | T-05 | Sky concentrating forward | cos θ' = (cos θ + β)/(1 + β cos θ) | `sky · aberrate` (+TS, +GLSL) | Rybicki & Lightman 1979, §4 | planned |
 | T-06 | Color of each star in flight | D = 1/[γ(1 − β cos θ)]; T_obs = D·T_eff | `sky` + `blackbody` LUT | R&L 1979; CIE 1931; IEC 61966-2-1 | planned |
 | T-07 | Brightness of each star in flight | I_ν/ν³ invariant: specific intensity ×D³, bolometric ×D⁴; point star: flux ×D² | `sky · point_flux_factor` (+TS) | R&L 1979; McKinley & Doherty 1979 | planned |
