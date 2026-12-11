@@ -5,6 +5,7 @@ Rules for everyone who changes this repo, humans and AI agents alike. If somethi
 ## The project
 Tau (τ) is a 3D website where a user travels to a real, measured black hole and sees how much they age versus how much time passes on Earth. It is also the reproducible basis for a paper. Read first:
 - [docs/architecture.md](docs/architecture.md): monorepo layout and layers
+- [docs/features.md](docs/features.md): v1 functional contract (what the user can do)
 - [docs/physics.md](docs/physics.md): equations and assumptions
 - [docs/traceability.md](docs/traceability.md): on-screen element → equation → code → reference
 - [docs/adr/](docs/adr/): architecture decisions
@@ -26,6 +27,7 @@ Tau (τ) is a 3D website where a user travels to a real, measured black hole and
 | A physical element of the scene | `docs/traceability.md` (row + status `planned`/`implemented`) and `@trace` in code |
 | Catalog or star data | `docs/data-sources.md` and the reference inside the data file |
 | **Architecture**: a new layer, module boundary, dependency direction, new service, major dependency, data flow or deploy model | A **new ADR** `docs/adr/NNNN-short-title.md` (Status, Date, Context, Decision, Consequences), plus `docs/architecture.md`. If it replaces an older ADR, set the old one to `Status: superseded by ADR-NNNN`. Never edit an accepted ADR's decision; write a new one. |
+| A user-facing feature, input or v1 scope | `docs/features.md` |
 | Setup, commands or conventions | `README.md` and/or this file |
 
 ## Conventions
