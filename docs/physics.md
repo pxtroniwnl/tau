@@ -84,3 +84,8 @@ _Pending (Phase 4)._
 
 ## 6. Uncertainty (T-18)
 _Pending (Phase 3)._
+## Equatorial to Cartesian Coordinates (`T-02`)
+
+- Function: `tau.physics.coords.equatorial_to_cartesian_m(ra_deg, dec_deg, distance_m)`
+- Frame: ICRS (`+x` → RA 0°, `+y` → RA 90°, `+z` → Dec +90°).
+- Equations: `x = d cos(dec) cos(ra)`, `y = d cos(dec) sin(ra)`, `z = d sin(dec)`.
